@@ -393,6 +393,9 @@ message RunTriggerRequest {
   // Values by variable name; omitted variables take their default.
   map<string, google.protobuf.Value> variables = 2;
   JobOrigin origin = 3;
+  // Where Flow POSTs a completion payload once the job ends as completed,
+  // failed or cancelled. Unset, nothing is sent and the caller polls GetJob.
+  optional string notification_url = 4;
 }
 
 message RunTriggerResponse {
@@ -425,6 +428,9 @@ message Job {
   // no user started, such as scheduled and API trigger runs, and for jobs
   // started before it was recorded.
   optional string run_by = 11;
+  // Why the job failed, short enough to show a user as is. Set only on failed
+  // jobs, and not on every one of those.
+  optional string failure_reason = 12;
 }
 
 // JobOrigin is where outside Flow a job was started from.
