@@ -2632,10 +2632,13 @@ type RunTriggerRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	TriggerId string                 `protobuf:"bytes,1,opt,name=trigger_id,json=triggerId,proto3" json:"trigger_id,omitempty"`
 	// Values by variable name; omitted variables take their default.
-	Variables     map[string]*structpb.Value `protobuf:"bytes,2,rep,name=variables,proto3" json:"variables,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	Origin        *JobOrigin                 `protobuf:"bytes,3,opt,name=origin,proto3" json:"origin,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Variables map[string]*structpb.Value `protobuf:"bytes,2,rep,name=variables,proto3" json:"variables,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	Origin    *JobOrigin                 `protobuf:"bytes,3,opt,name=origin,proto3" json:"origin,omitempty"`
+	// Where Flow POSTs a completion payload once the job ends as completed,
+	// failed or cancelled. Unset, nothing is sent and the caller polls GetJob.
+	NotificationUrl *string `protobuf:"bytes,4,opt,name=notification_url,json=notificationUrl,proto3,oneof" json:"notification_url,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *RunTriggerRequest) Reset() {
@@ -2687,6 +2690,13 @@ func (x *RunTriggerRequest) GetOrigin() *JobOrigin {
 		return x.Origin
 	}
 	return nil
+}
+
+func (x *RunTriggerRequest) GetNotificationUrl() string {
+	if x != nil && x.NotificationUrl != nil {
+		return *x.NotificationUrl
+	}
+	return ""
 }
 
 type RunTriggerResponse struct {
@@ -2748,7 +2758,10 @@ type Job struct {
 	// The reearth-accounts ID of the user who started the job. Unset for runs
 	// no user started, such as scheduled and API trigger runs, and for jobs
 	// started before it was recorded.
-	RunBy         *string `protobuf:"bytes,11,opt,name=run_by,json=runBy,proto3,oneof" json:"run_by,omitempty"`
+	RunBy *string `protobuf:"bytes,11,opt,name=run_by,json=runBy,proto3,oneof" json:"run_by,omitempty"`
+	// Why the job failed, short enough to show a user as is. Set only on failed
+	// jobs, and not on every one of those.
+	FailureReason *string `protobuf:"bytes,12,opt,name=failure_reason,json=failureReason,proto3,oneof" json:"failure_reason,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2856,6 +2869,13 @@ func (x *Job) GetOutputs() []*JobOutput {
 func (x *Job) GetRunBy() string {
 	if x != nil && x.RunBy != nil {
 		return *x.RunBy
+	}
+	return ""
+}
+
+func (x *Job) GetFailureReason() string {
+	if x != nil && x.FailureReason != nil {
+		return *x.FailureReason
 	}
 	return ""
 }
@@ -3666,17 +3686,19 @@ const file_flow_v1_flow_proto_rawDesc = "" +
 	"\n" +
 	"trigger_id\x18\x01 \x01(\tR\ttriggerId\"H\n" +
 	"\x12GetTriggerResponse\x122\n" +
-	"\atrigger\x18\x01 \x01(\v2\x18.reearth.flow.v1.TriggerR\atrigger\"\x8d\x02\n" +
+	"\atrigger\x18\x01 \x01(\v2\x18.reearth.flow.v1.TriggerR\atrigger\"\xd2\x02\n" +
 	"\x11RunTriggerRequest\x12\x1d\n" +
 	"\n" +
 	"trigger_id\x18\x01 \x01(\tR\ttriggerId\x12O\n" +
 	"\tvariables\x18\x02 \x03(\v21.reearth.flow.v1.RunTriggerRequest.VariablesEntryR\tvariables\x122\n" +
-	"\x06origin\x18\x03 \x01(\v2\x1a.reearth.flow.v1.JobOriginR\x06origin\x1aT\n" +
+	"\x06origin\x18\x03 \x01(\v2\x1a.reearth.flow.v1.JobOriginR\x06origin\x12.\n" +
+	"\x10notification_url\x18\x04 \x01(\tH\x00R\x0fnotificationUrl\x88\x01\x01\x1aT\n" +
 	"\x0eVariablesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12,\n" +
-	"\x05value\x18\x02 \x01(\v2\x16.google.protobuf.ValueR\x05value:\x028\x01\"<\n" +
+	"\x05value\x18\x02 \x01(\v2\x16.google.protobuf.ValueR\x05value:\x028\x01B\x13\n" +
+	"\x11_notification_url\"<\n" +
 	"\x12RunTriggerResponse\x12&\n" +
-	"\x03job\x18\x01 \x01(\v2\x14.reearth.flow.v1.JobR\x03job\"\xaf\x04\n" +
+	"\x03job\x18\x01 \x01(\v2\x14.reearth.flow.v1.JobR\x03job\"\xee\x04\n" +
 	"\x03Job\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
 	"\fworkspace_id\x18\x02 \x01(\tR\vworkspaceId\x12(\n" +
@@ -3692,12 +3714,14 @@ const file_flow_v1_flow_proto_rawDesc = "" +
 	"\x06origin\x18\t \x01(\v2\x1a.reearth.flow.v1.JobOriginR\x06origin\x124\n" +
 	"\aoutputs\x18\n" +
 	" \x03(\v2\x1a.reearth.flow.v1.JobOutputR\aoutputs\x12\x1a\n" +
-	"\x06run_by\x18\v \x01(\tH\x04R\x05runBy\x88\x01\x01B\x10\n" +
+	"\x06run_by\x18\v \x01(\tH\x04R\x05runBy\x88\x01\x01\x12*\n" +
+	"\x0efailure_reason\x18\f \x01(\tH\x05R\rfailureReason\x88\x01\x01B\x10\n" +
 	"\x0e_deployment_idB\r\n" +
 	"\v_project_idB\x0f\n" +
 	"\r_completed_atB\r\n" +
 	"\v_trigger_idB\t\n" +
-	"\a_run_by\"R\n" +
+	"\a_run_byB\x11\n" +
+	"\x0f_failure_reason\"R\n" +
 	"\tJobOrigin\x12;\n" +
 	"\bcms_item\x18\x01 \x01(\v2\x1e.reearth.flow.v1.CmsItemOriginH\x00R\acmsItemB\b\n" +
 	"\x06origin\"\xe8\x01\n" +
@@ -3996,6 +4020,7 @@ func file_flow_v1_flow_proto_init() {
 	file_flow_v1_flow_proto_msgTypes[24].OneofWrappers = []any{}
 	file_flow_v1_flow_proto_msgTypes[28].OneofWrappers = []any{}
 	file_flow_v1_flow_proto_msgTypes[30].OneofWrappers = []any{}
+	file_flow_v1_flow_proto_msgTypes[34].OneofWrappers = []any{}
 	file_flow_v1_flow_proto_msgTypes[36].OneofWrappers = []any{}
 	file_flow_v1_flow_proto_msgTypes[37].OneofWrappers = []any{
 		(*JobOrigin_CmsItem)(nil),
