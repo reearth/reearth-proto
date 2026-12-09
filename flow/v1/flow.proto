@@ -49,6 +49,12 @@ service ReEarthFlow {
   // rather than toggling it, so a retried call cannot undo itself. Any user may
   // star a public project.
   rpc SetProjectStar(SetProjectStarRequest) returns (SetProjectStarResponse) {}
+  // ListProjectVariables lists a project's workflow variables as they are on
+  // its canvas, in their order. Every variable keeps its definition, but a
+  // private variable on a public project never carries its value, whoever the
+  // caller is. A private project, which only members can see, returns every
+  // value.
+  rpc ListProjectVariables(ListProjectVariablesRequest) returns (ListProjectVariablesResponse) {}
 
   // Deployments (workspace members only)
 
@@ -271,6 +277,29 @@ message SetProjectStarRequest {
 
 message SetProjectStarResponse {
   Project project = 1;
+}
+
+// ProjectVariable is a workflow variable of a project, as on its canvas.
+message ProjectVariable {
+  string id = 1;
+  string name = 2;
+  VariableType type = 3;
+  bool required = 4;
+  // Whether the variable's value may be shown outside the workspace.
+  bool public = 5;
+  // Unset when the variable has no default, and always unset for a private
+  // variable on a public project.
+  google.protobuf.Value default_value = 6;
+  // Set for VARIABLE_TYPE_CHOICE only.
+  repeated string choices = 7;
+}
+
+message ListProjectVariablesRequest {
+  ProjectRef project = 1;
+}
+
+message ListProjectVariablesResponse {
+  repeated ProjectVariable variables = 1;
 }
 
 // Deployments

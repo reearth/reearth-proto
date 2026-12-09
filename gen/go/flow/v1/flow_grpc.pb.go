@@ -19,23 +19,24 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ReEarthFlow_ListProjects_FullMethodName       = "/reearth.flow.v1.ReEarthFlow/ListProjects"
-	ReEarthFlow_ListPublicProjects_FullMethodName = "/reearth.flow.v1.ReEarthFlow/ListPublicProjects"
-	ReEarthFlow_GetProject_FullMethodName         = "/reearth.flow.v1.ReEarthFlow/GetProject"
-	ReEarthFlow_CheckProjectAlias_FullMethodName  = "/reearth.flow.v1.ReEarthFlow/CheckProjectAlias"
-	ReEarthFlow_CreateProject_FullMethodName      = "/reearth.flow.v1.ReEarthFlow/CreateProject"
-	ReEarthFlow_UpdateProject_FullMethodName      = "/reearth.flow.v1.ReEarthFlow/UpdateProject"
-	ReEarthFlow_DeleteProject_FullMethodName      = "/reearth.flow.v1.ReEarthFlow/DeleteProject"
-	ReEarthFlow_SetProjectStar_FullMethodName     = "/reearth.flow.v1.ReEarthFlow/SetProjectStar"
-	ReEarthFlow_ListDeployments_FullMethodName    = "/reearth.flow.v1.ReEarthFlow/ListDeployments"
-	ReEarthFlow_GetDeployment_FullMethodName      = "/reearth.flow.v1.ReEarthFlow/GetDeployment"
-	ReEarthFlow_ListTriggers_FullMethodName       = "/reearth.flow.v1.ReEarthFlow/ListTriggers"
-	ReEarthFlow_GetTrigger_FullMethodName         = "/reearth.flow.v1.ReEarthFlow/GetTrigger"
-	ReEarthFlow_RunTrigger_FullMethodName         = "/reearth.flow.v1.ReEarthFlow/RunTrigger"
-	ReEarthFlow_ListJobs_FullMethodName           = "/reearth.flow.v1.ReEarthFlow/ListJobs"
-	ReEarthFlow_GetJob_FullMethodName             = "/reearth.flow.v1.ReEarthFlow/GetJob"
-	ReEarthFlow_BatchGetJobs_FullMethodName       = "/reearth.flow.v1.ReEarthFlow/BatchGetJobs"
-	ReEarthFlow_CancelJob_FullMethodName          = "/reearth.flow.v1.ReEarthFlow/CancelJob"
+	ReEarthFlow_ListProjects_FullMethodName         = "/reearth.flow.v1.ReEarthFlow/ListProjects"
+	ReEarthFlow_ListPublicProjects_FullMethodName   = "/reearth.flow.v1.ReEarthFlow/ListPublicProjects"
+	ReEarthFlow_GetProject_FullMethodName           = "/reearth.flow.v1.ReEarthFlow/GetProject"
+	ReEarthFlow_CheckProjectAlias_FullMethodName    = "/reearth.flow.v1.ReEarthFlow/CheckProjectAlias"
+	ReEarthFlow_CreateProject_FullMethodName        = "/reearth.flow.v1.ReEarthFlow/CreateProject"
+	ReEarthFlow_UpdateProject_FullMethodName        = "/reearth.flow.v1.ReEarthFlow/UpdateProject"
+	ReEarthFlow_DeleteProject_FullMethodName        = "/reearth.flow.v1.ReEarthFlow/DeleteProject"
+	ReEarthFlow_SetProjectStar_FullMethodName       = "/reearth.flow.v1.ReEarthFlow/SetProjectStar"
+	ReEarthFlow_ListProjectVariables_FullMethodName = "/reearth.flow.v1.ReEarthFlow/ListProjectVariables"
+	ReEarthFlow_ListDeployments_FullMethodName      = "/reearth.flow.v1.ReEarthFlow/ListDeployments"
+	ReEarthFlow_GetDeployment_FullMethodName        = "/reearth.flow.v1.ReEarthFlow/GetDeployment"
+	ReEarthFlow_ListTriggers_FullMethodName         = "/reearth.flow.v1.ReEarthFlow/ListTriggers"
+	ReEarthFlow_GetTrigger_FullMethodName           = "/reearth.flow.v1.ReEarthFlow/GetTrigger"
+	ReEarthFlow_RunTrigger_FullMethodName           = "/reearth.flow.v1.ReEarthFlow/RunTrigger"
+	ReEarthFlow_ListJobs_FullMethodName             = "/reearth.flow.v1.ReEarthFlow/ListJobs"
+	ReEarthFlow_GetJob_FullMethodName               = "/reearth.flow.v1.ReEarthFlow/GetJob"
+	ReEarthFlow_BatchGetJobs_FullMethodName         = "/reearth.flow.v1.ReEarthFlow/BatchGetJobs"
+	ReEarthFlow_CancelJob_FullMethodName            = "/reearth.flow.v1.ReEarthFlow/CancelJob"
 )
 
 // ReEarthFlowClient is the client API for ReEarthFlow service.
@@ -82,6 +83,12 @@ type ReEarthFlowClient interface {
 	// rather than toggling it, so a retried call cannot undo itself. Any user may
 	// star a public project.
 	SetProjectStar(ctx context.Context, in *SetProjectStarRequest, opts ...grpc.CallOption) (*SetProjectStarResponse, error)
+	// ListProjectVariables lists a project's workflow variables as they are on
+	// its canvas, in their order. Every variable keeps its definition, but a
+	// private variable on a public project never carries its value, whoever the
+	// caller is. A private project, which only members can see, returns every
+	// value.
+	ListProjectVariables(ctx context.Context, in *ListProjectVariablesRequest, opts ...grpc.CallOption) (*ListProjectVariablesResponse, error)
 	ListDeployments(ctx context.Context, in *ListDeploymentsRequest, opts ...grpc.CallOption) (*ListDeploymentsResponse, error)
 	GetDeployment(ctx context.Context, in *GetDeploymentRequest, opts ...grpc.CallOption) (*GetDeploymentResponse, error)
 	ListTriggers(ctx context.Context, in *ListTriggersRequest, opts ...grpc.CallOption) (*ListTriggersResponse, error)
@@ -179,6 +186,16 @@ func (c *reEarthFlowClient) SetProjectStar(ctx context.Context, in *SetProjectSt
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SetProjectStarResponse)
 	err := c.cc.Invoke(ctx, ReEarthFlow_SetProjectStar_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *reEarthFlowClient) ListProjectVariables(ctx context.Context, in *ListProjectVariablesRequest, opts ...grpc.CallOption) (*ListProjectVariablesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListProjectVariablesResponse)
+	err := c.cc.Invoke(ctx, ReEarthFlow_ListProjectVariables_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -319,6 +336,12 @@ type ReEarthFlowServer interface {
 	// rather than toggling it, so a retried call cannot undo itself. Any user may
 	// star a public project.
 	SetProjectStar(context.Context, *SetProjectStarRequest) (*SetProjectStarResponse, error)
+	// ListProjectVariables lists a project's workflow variables as they are on
+	// its canvas, in their order. Every variable keeps its definition, but a
+	// private variable on a public project never carries its value, whoever the
+	// caller is. A private project, which only members can see, returns every
+	// value.
+	ListProjectVariables(context.Context, *ListProjectVariablesRequest) (*ListProjectVariablesResponse, error)
 	ListDeployments(context.Context, *ListDeploymentsRequest) (*ListDeploymentsResponse, error)
 	GetDeployment(context.Context, *GetDeploymentRequest) (*GetDeploymentResponse, error)
 	ListTriggers(context.Context, *ListTriggersRequest) (*ListTriggersResponse, error)
@@ -365,6 +388,9 @@ func (UnimplementedReEarthFlowServer) DeleteProject(context.Context, *DeleteProj
 }
 func (UnimplementedReEarthFlowServer) SetProjectStar(context.Context, *SetProjectStarRequest) (*SetProjectStarResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetProjectStar not implemented")
+}
+func (UnimplementedReEarthFlowServer) ListProjectVariables(context.Context, *ListProjectVariablesRequest) (*ListProjectVariablesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListProjectVariables not implemented")
 }
 func (UnimplementedReEarthFlowServer) ListDeployments(context.Context, *ListDeploymentsRequest) (*ListDeploymentsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListDeployments not implemented")
@@ -554,6 +580,24 @@ func _ReEarthFlow_SetProjectStar_Handler(srv interface{}, ctx context.Context, d
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ReEarthFlowServer).SetProjectStar(ctx, req.(*SetProjectStarRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ReEarthFlow_ListProjectVariables_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListProjectVariablesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ReEarthFlowServer).ListProjectVariables(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ReEarthFlow_ListProjectVariables_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ReEarthFlowServer).ListProjectVariables(ctx, req.(*ListProjectVariablesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -758,6 +802,10 @@ var ReEarthFlow_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SetProjectStar",
 			Handler:    _ReEarthFlow_SetProjectStar_Handler,
+		},
+		{
+			MethodName: "ListProjectVariables",
+			Handler:    _ReEarthFlow_ListProjectVariables_Handler,
 		},
 		{
 			MethodName: "ListDeployments",
