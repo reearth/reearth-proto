@@ -1896,6 +1896,191 @@ func (x *SetProjectStarResponse) GetProject() *Project {
 	return nil
 }
 
+// ProjectVariable is a workflow variable of a project, as on its canvas.
+type ProjectVariable struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Id       string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name     string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Type     VariableType           `protobuf:"varint,3,opt,name=type,proto3,enum=reearth.flow.v1.VariableType" json:"type,omitempty"`
+	Required bool                   `protobuf:"varint,4,opt,name=required,proto3" json:"required,omitempty"`
+	// Whether the variable's value may be shown outside the workspace.
+	Public bool `protobuf:"varint,5,opt,name=public,proto3" json:"public,omitempty"`
+	// Unset when the variable has no default, and always unset for a private
+	// variable on a public project.
+	DefaultValue *structpb.Value `protobuf:"bytes,6,opt,name=default_value,json=defaultValue,proto3" json:"default_value,omitempty"`
+	// Set for VARIABLE_TYPE_CHOICE only.
+	Choices       []string `protobuf:"bytes,7,rep,name=choices,proto3" json:"choices,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProjectVariable) Reset() {
+	*x = ProjectVariable{}
+	mi := &file_flow_v1_flow_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProjectVariable) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProjectVariable) ProtoMessage() {}
+
+func (x *ProjectVariable) ProtoReflect() protoreflect.Message {
+	mi := &file_flow_v1_flow_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProjectVariable.ProtoReflect.Descriptor instead.
+func (*ProjectVariable) Descriptor() ([]byte, []int) {
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *ProjectVariable) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ProjectVariable) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ProjectVariable) GetType() VariableType {
+	if x != nil {
+		return x.Type
+	}
+	return VariableType_VARIABLE_TYPE_UNSPECIFIED
+}
+
+func (x *ProjectVariable) GetRequired() bool {
+	if x != nil {
+		return x.Required
+	}
+	return false
+}
+
+func (x *ProjectVariable) GetPublic() bool {
+	if x != nil {
+		return x.Public
+	}
+	return false
+}
+
+func (x *ProjectVariable) GetDefaultValue() *structpb.Value {
+	if x != nil {
+		return x.DefaultValue
+	}
+	return nil
+}
+
+func (x *ProjectVariable) GetChoices() []string {
+	if x != nil {
+		return x.Choices
+	}
+	return nil
+}
+
+type ListProjectVariablesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Project       *ProjectRef            `protobuf:"bytes,1,opt,name=project,proto3" json:"project,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListProjectVariablesRequest) Reset() {
+	*x = ListProjectVariablesRequest{}
+	mi := &file_flow_v1_flow_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListProjectVariablesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListProjectVariablesRequest) ProtoMessage() {}
+
+func (x *ListProjectVariablesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_flow_v1_flow_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListProjectVariablesRequest.ProtoReflect.Descriptor instead.
+func (*ListProjectVariablesRequest) Descriptor() ([]byte, []int) {
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *ListProjectVariablesRequest) GetProject() *ProjectRef {
+	if x != nil {
+		return x.Project
+	}
+	return nil
+}
+
+type ListProjectVariablesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Variables     []*ProjectVariable     `protobuf:"bytes,1,rep,name=variables,proto3" json:"variables,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListProjectVariablesResponse) Reset() {
+	*x = ListProjectVariablesResponse{}
+	mi := &file_flow_v1_flow_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListProjectVariablesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListProjectVariablesResponse) ProtoMessage() {}
+
+func (x *ListProjectVariablesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_flow_v1_flow_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListProjectVariablesResponse.ProtoReflect.Descriptor instead.
+func (*ListProjectVariablesResponse) Descriptor() ([]byte, []int) {
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *ListProjectVariablesResponse) GetVariables() []*ProjectVariable {
+	if x != nil {
+		return x.Variables
+	}
+	return nil
+}
+
 type Deployment struct {
 	state       protoimpl.MessageState `protogen:"open.v1"`
 	Id          string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -1914,7 +2099,7 @@ type Deployment struct {
 
 func (x *Deployment) Reset() {
 	*x = Deployment{}
-	mi := &file_flow_v1_flow_proto_msgTypes[23]
+	mi := &file_flow_v1_flow_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1926,7 +2111,7 @@ func (x *Deployment) String() string {
 func (*Deployment) ProtoMessage() {}
 
 func (x *Deployment) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[23]
+	mi := &file_flow_v1_flow_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1939,7 +2124,7 @@ func (x *Deployment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Deployment.ProtoReflect.Descriptor instead.
 func (*Deployment) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{23}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *Deployment) GetId() string {
@@ -2010,7 +2195,7 @@ type ListDeploymentsRequest struct {
 
 func (x *ListDeploymentsRequest) Reset() {
 	*x = ListDeploymentsRequest{}
-	mi := &file_flow_v1_flow_proto_msgTypes[24]
+	mi := &file_flow_v1_flow_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2022,7 +2207,7 @@ func (x *ListDeploymentsRequest) String() string {
 func (*ListDeploymentsRequest) ProtoMessage() {}
 
 func (x *ListDeploymentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[24]
+	mi := &file_flow_v1_flow_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2035,7 +2220,7 @@ func (x *ListDeploymentsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDeploymentsRequest.ProtoReflect.Descriptor instead.
 func (*ListDeploymentsRequest) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{24}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *ListDeploymentsRequest) GetWorkspaceId() string {
@@ -2069,7 +2254,7 @@ type ListDeploymentsResponse struct {
 
 func (x *ListDeploymentsResponse) Reset() {
 	*x = ListDeploymentsResponse{}
-	mi := &file_flow_v1_flow_proto_msgTypes[25]
+	mi := &file_flow_v1_flow_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2081,7 +2266,7 @@ func (x *ListDeploymentsResponse) String() string {
 func (*ListDeploymentsResponse) ProtoMessage() {}
 
 func (x *ListDeploymentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[25]
+	mi := &file_flow_v1_flow_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2094,7 +2279,7 @@ func (x *ListDeploymentsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDeploymentsResponse.ProtoReflect.Descriptor instead.
 func (*ListDeploymentsResponse) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{25}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ListDeploymentsResponse) GetDeployments() []*Deployment {
@@ -2120,7 +2305,7 @@ type GetDeploymentRequest struct {
 
 func (x *GetDeploymentRequest) Reset() {
 	*x = GetDeploymentRequest{}
-	mi := &file_flow_v1_flow_proto_msgTypes[26]
+	mi := &file_flow_v1_flow_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2132,7 +2317,7 @@ func (x *GetDeploymentRequest) String() string {
 func (*GetDeploymentRequest) ProtoMessage() {}
 
 func (x *GetDeploymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[26]
+	mi := &file_flow_v1_flow_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2145,7 +2330,7 @@ func (x *GetDeploymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDeploymentRequest.ProtoReflect.Descriptor instead.
 func (*GetDeploymentRequest) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{26}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *GetDeploymentRequest) GetDeploymentId() string {
@@ -2164,7 +2349,7 @@ type GetDeploymentResponse struct {
 
 func (x *GetDeploymentResponse) Reset() {
 	*x = GetDeploymentResponse{}
-	mi := &file_flow_v1_flow_proto_msgTypes[27]
+	mi := &file_flow_v1_flow_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2176,7 +2361,7 @@ func (x *GetDeploymentResponse) String() string {
 func (*GetDeploymentResponse) ProtoMessage() {}
 
 func (x *GetDeploymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[27]
+	mi := &file_flow_v1_flow_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2189,7 +2374,7 @@ func (x *GetDeploymentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDeploymentResponse.ProtoReflect.Descriptor instead.
 func (*GetDeploymentResponse) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{27}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *GetDeploymentResponse) GetDeployment() *Deployment {
@@ -2222,7 +2407,7 @@ type Trigger struct {
 
 func (x *Trigger) Reset() {
 	*x = Trigger{}
-	mi := &file_flow_v1_flow_proto_msgTypes[28]
+	mi := &file_flow_v1_flow_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2234,7 +2419,7 @@ func (x *Trigger) String() string {
 func (*Trigger) ProtoMessage() {}
 
 func (x *Trigger) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[28]
+	mi := &file_flow_v1_flow_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2247,7 +2432,7 @@ func (x *Trigger) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Trigger.ProtoReflect.Descriptor instead.
 func (*Trigger) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{28}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *Trigger) GetId() string {
@@ -2356,7 +2541,7 @@ type TriggerVariable struct {
 
 func (x *TriggerVariable) Reset() {
 	*x = TriggerVariable{}
-	mi := &file_flow_v1_flow_proto_msgTypes[29]
+	mi := &file_flow_v1_flow_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2368,7 +2553,7 @@ func (x *TriggerVariable) String() string {
 func (*TriggerVariable) ProtoMessage() {}
 
 func (x *TriggerVariable) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[29]
+	mi := &file_flow_v1_flow_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2381,7 +2566,7 @@ func (x *TriggerVariable) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TriggerVariable.ProtoReflect.Descriptor instead.
 func (*TriggerVariable) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{29}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *TriggerVariable) GetName() string {
@@ -2432,7 +2617,7 @@ type ListTriggersRequest struct {
 
 func (x *ListTriggersRequest) Reset() {
 	*x = ListTriggersRequest{}
-	mi := &file_flow_v1_flow_proto_msgTypes[30]
+	mi := &file_flow_v1_flow_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2444,7 +2629,7 @@ func (x *ListTriggersRequest) String() string {
 func (*ListTriggersRequest) ProtoMessage() {}
 
 func (x *ListTriggersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[30]
+	mi := &file_flow_v1_flow_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2457,7 +2642,7 @@ func (x *ListTriggersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTriggersRequest.ProtoReflect.Descriptor instead.
 func (*ListTriggersRequest) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{30}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ListTriggersRequest) GetWorkspaceId() string {
@@ -2498,7 +2683,7 @@ type ListTriggersResponse struct {
 
 func (x *ListTriggersResponse) Reset() {
 	*x = ListTriggersResponse{}
-	mi := &file_flow_v1_flow_proto_msgTypes[31]
+	mi := &file_flow_v1_flow_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2510,7 +2695,7 @@ func (x *ListTriggersResponse) String() string {
 func (*ListTriggersResponse) ProtoMessage() {}
 
 func (x *ListTriggersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[31]
+	mi := &file_flow_v1_flow_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2523,7 +2708,7 @@ func (x *ListTriggersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTriggersResponse.ProtoReflect.Descriptor instead.
 func (*ListTriggersResponse) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{31}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *ListTriggersResponse) GetTriggers() []*Trigger {
@@ -2549,7 +2734,7 @@ type GetTriggerRequest struct {
 
 func (x *GetTriggerRequest) Reset() {
 	*x = GetTriggerRequest{}
-	mi := &file_flow_v1_flow_proto_msgTypes[32]
+	mi := &file_flow_v1_flow_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2561,7 +2746,7 @@ func (x *GetTriggerRequest) String() string {
 func (*GetTriggerRequest) ProtoMessage() {}
 
 func (x *GetTriggerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[32]
+	mi := &file_flow_v1_flow_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2574,7 +2759,7 @@ func (x *GetTriggerRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTriggerRequest.ProtoReflect.Descriptor instead.
 func (*GetTriggerRequest) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{32}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *GetTriggerRequest) GetTriggerId() string {
@@ -2593,7 +2778,7 @@ type GetTriggerResponse struct {
 
 func (x *GetTriggerResponse) Reset() {
 	*x = GetTriggerResponse{}
-	mi := &file_flow_v1_flow_proto_msgTypes[33]
+	mi := &file_flow_v1_flow_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2605,7 +2790,7 @@ func (x *GetTriggerResponse) String() string {
 func (*GetTriggerResponse) ProtoMessage() {}
 
 func (x *GetTriggerResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[33]
+	mi := &file_flow_v1_flow_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2618,7 +2803,7 @@ func (x *GetTriggerResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTriggerResponse.ProtoReflect.Descriptor instead.
 func (*GetTriggerResponse) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{33}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *GetTriggerResponse) GetTrigger() *Trigger {
@@ -2643,7 +2828,7 @@ type RunTriggerRequest struct {
 
 func (x *RunTriggerRequest) Reset() {
 	*x = RunTriggerRequest{}
-	mi := &file_flow_v1_flow_proto_msgTypes[34]
+	mi := &file_flow_v1_flow_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2655,7 +2840,7 @@ func (x *RunTriggerRequest) String() string {
 func (*RunTriggerRequest) ProtoMessage() {}
 
 func (x *RunTriggerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[34]
+	mi := &file_flow_v1_flow_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2668,7 +2853,7 @@ func (x *RunTriggerRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunTriggerRequest.ProtoReflect.Descriptor instead.
 func (*RunTriggerRequest) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{34}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *RunTriggerRequest) GetTriggerId() string {
@@ -2708,7 +2893,7 @@ type RunTriggerResponse struct {
 
 func (x *RunTriggerResponse) Reset() {
 	*x = RunTriggerResponse{}
-	mi := &file_flow_v1_flow_proto_msgTypes[35]
+	mi := &file_flow_v1_flow_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2720,7 +2905,7 @@ func (x *RunTriggerResponse) String() string {
 func (*RunTriggerResponse) ProtoMessage() {}
 
 func (x *RunTriggerResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[35]
+	mi := &file_flow_v1_flow_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2733,7 +2918,7 @@ func (x *RunTriggerResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunTriggerResponse.ProtoReflect.Descriptor instead.
 func (*RunTriggerResponse) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{35}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *RunTriggerResponse) GetJob() *Job {
@@ -2768,7 +2953,7 @@ type Job struct {
 
 func (x *Job) Reset() {
 	*x = Job{}
-	mi := &file_flow_v1_flow_proto_msgTypes[36]
+	mi := &file_flow_v1_flow_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2780,7 +2965,7 @@ func (x *Job) String() string {
 func (*Job) ProtoMessage() {}
 
 func (x *Job) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[36]
+	mi := &file_flow_v1_flow_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2793,7 +2978,7 @@ func (x *Job) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Job.ProtoReflect.Descriptor instead.
 func (*Job) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{36}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *Job) GetId() string {
@@ -2893,7 +3078,7 @@ type JobOrigin struct {
 
 func (x *JobOrigin) Reset() {
 	*x = JobOrigin{}
-	mi := &file_flow_v1_flow_proto_msgTypes[37]
+	mi := &file_flow_v1_flow_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2905,7 +3090,7 @@ func (x *JobOrigin) String() string {
 func (*JobOrigin) ProtoMessage() {}
 
 func (x *JobOrigin) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[37]
+	mi := &file_flow_v1_flow_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2918,7 +3103,7 @@ func (x *JobOrigin) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JobOrigin.ProtoReflect.Descriptor instead.
 func (*JobOrigin) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{37}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *JobOrigin) GetOrigin() isJobOrigin_Origin {
@@ -2964,7 +3149,7 @@ type CmsItemOrigin struct {
 
 func (x *CmsItemOrigin) Reset() {
 	*x = CmsItemOrigin{}
-	mi := &file_flow_v1_flow_proto_msgTypes[38]
+	mi := &file_flow_v1_flow_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2976,7 +3161,7 @@ func (x *CmsItemOrigin) String() string {
 func (*CmsItemOrigin) ProtoMessage() {}
 
 func (x *CmsItemOrigin) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[38]
+	mi := &file_flow_v1_flow_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2989,7 +3174,7 @@ func (x *CmsItemOrigin) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CmsItemOrigin.ProtoReflect.Descriptor instead.
 func (*CmsItemOrigin) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{38}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *CmsItemOrigin) GetProjectId() string {
@@ -3051,7 +3236,7 @@ type JobOutput struct {
 
 func (x *JobOutput) Reset() {
 	*x = JobOutput{}
-	mi := &file_flow_v1_flow_proto_msgTypes[39]
+	mi := &file_flow_v1_flow_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3063,7 +3248,7 @@ func (x *JobOutput) String() string {
 func (*JobOutput) ProtoMessage() {}
 
 func (x *JobOutput) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[39]
+	mi := &file_flow_v1_flow_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3076,7 +3261,7 @@ func (x *JobOutput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JobOutput.ProtoReflect.Descriptor instead.
 func (*JobOutput) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{39}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *JobOutput) GetName() string {
@@ -3105,7 +3290,7 @@ type ListJobsRequest struct {
 
 func (x *ListJobsRequest) Reset() {
 	*x = ListJobsRequest{}
-	mi := &file_flow_v1_flow_proto_msgTypes[40]
+	mi := &file_flow_v1_flow_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3117,7 +3302,7 @@ func (x *ListJobsRequest) String() string {
 func (*ListJobsRequest) ProtoMessage() {}
 
 func (x *ListJobsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[40]
+	mi := &file_flow_v1_flow_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3130,7 +3315,7 @@ func (x *ListJobsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListJobsRequest.ProtoReflect.Descriptor instead.
 func (*ListJobsRequest) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{40}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *ListJobsRequest) GetWorkspaceId() string {
@@ -3164,7 +3349,7 @@ type ListJobsResponse struct {
 
 func (x *ListJobsResponse) Reset() {
 	*x = ListJobsResponse{}
-	mi := &file_flow_v1_flow_proto_msgTypes[41]
+	mi := &file_flow_v1_flow_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3176,7 +3361,7 @@ func (x *ListJobsResponse) String() string {
 func (*ListJobsResponse) ProtoMessage() {}
 
 func (x *ListJobsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[41]
+	mi := &file_flow_v1_flow_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3189,7 +3374,7 @@ func (x *ListJobsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListJobsResponse.ProtoReflect.Descriptor instead.
 func (*ListJobsResponse) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{41}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *ListJobsResponse) GetJobs() []*Job {
@@ -3215,7 +3400,7 @@ type GetJobRequest struct {
 
 func (x *GetJobRequest) Reset() {
 	*x = GetJobRequest{}
-	mi := &file_flow_v1_flow_proto_msgTypes[42]
+	mi := &file_flow_v1_flow_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3227,7 +3412,7 @@ func (x *GetJobRequest) String() string {
 func (*GetJobRequest) ProtoMessage() {}
 
 func (x *GetJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[42]
+	mi := &file_flow_v1_flow_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3240,7 +3425,7 @@ func (x *GetJobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetJobRequest.ProtoReflect.Descriptor instead.
 func (*GetJobRequest) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{42}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *GetJobRequest) GetJobId() string {
@@ -3259,7 +3444,7 @@ type GetJobResponse struct {
 
 func (x *GetJobResponse) Reset() {
 	*x = GetJobResponse{}
-	mi := &file_flow_v1_flow_proto_msgTypes[43]
+	mi := &file_flow_v1_flow_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3271,7 +3456,7 @@ func (x *GetJobResponse) String() string {
 func (*GetJobResponse) ProtoMessage() {}
 
 func (x *GetJobResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[43]
+	mi := &file_flow_v1_flow_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3284,7 +3469,7 @@ func (x *GetJobResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetJobResponse.ProtoReflect.Descriptor instead.
 func (*GetJobResponse) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{43}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *GetJobResponse) GetJob() *Job {
@@ -3303,7 +3488,7 @@ type BatchGetJobsRequest struct {
 
 func (x *BatchGetJobsRequest) Reset() {
 	*x = BatchGetJobsRequest{}
-	mi := &file_flow_v1_flow_proto_msgTypes[44]
+	mi := &file_flow_v1_flow_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3315,7 +3500,7 @@ func (x *BatchGetJobsRequest) String() string {
 func (*BatchGetJobsRequest) ProtoMessage() {}
 
 func (x *BatchGetJobsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[44]
+	mi := &file_flow_v1_flow_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3328,7 +3513,7 @@ func (x *BatchGetJobsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetJobsRequest.ProtoReflect.Descriptor instead.
 func (*BatchGetJobsRequest) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{44}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *BatchGetJobsRequest) GetJobIds() []string {
@@ -3347,7 +3532,7 @@ type BatchGetJobsResponse struct {
 
 func (x *BatchGetJobsResponse) Reset() {
 	*x = BatchGetJobsResponse{}
-	mi := &file_flow_v1_flow_proto_msgTypes[45]
+	mi := &file_flow_v1_flow_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3359,7 +3544,7 @@ func (x *BatchGetJobsResponse) String() string {
 func (*BatchGetJobsResponse) ProtoMessage() {}
 
 func (x *BatchGetJobsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[45]
+	mi := &file_flow_v1_flow_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3372,7 +3557,7 @@ func (x *BatchGetJobsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetJobsResponse.ProtoReflect.Descriptor instead.
 func (*BatchGetJobsResponse) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{45}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *BatchGetJobsResponse) GetJobs() []*Job {
@@ -3391,7 +3576,7 @@ type CancelJobRequest struct {
 
 func (x *CancelJobRequest) Reset() {
 	*x = CancelJobRequest{}
-	mi := &file_flow_v1_flow_proto_msgTypes[46]
+	mi := &file_flow_v1_flow_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3403,7 +3588,7 @@ func (x *CancelJobRequest) String() string {
 func (*CancelJobRequest) ProtoMessage() {}
 
 func (x *CancelJobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[46]
+	mi := &file_flow_v1_flow_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3416,7 +3601,7 @@ func (x *CancelJobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelJobRequest.ProtoReflect.Descriptor instead.
 func (*CancelJobRequest) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{46}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *CancelJobRequest) GetJobId() string {
@@ -3435,7 +3620,7 @@ type CancelJobResponse struct {
 
 func (x *CancelJobResponse) Reset() {
 	*x = CancelJobResponse{}
-	mi := &file_flow_v1_flow_proto_msgTypes[47]
+	mi := &file_flow_v1_flow_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3447,7 +3632,7 @@ func (x *CancelJobResponse) String() string {
 func (*CancelJobResponse) ProtoMessage() {}
 
 func (x *CancelJobResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_flow_v1_flow_proto_msgTypes[47]
+	mi := &file_flow_v1_flow_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3460,7 +3645,7 @@ func (x *CancelJobResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelJobResponse.ProtoReflect.Descriptor instead.
 func (*CancelJobResponse) Descriptor() ([]byte, []int) {
-	return file_flow_v1_flow_proto_rawDescGZIP(), []int{47}
+	return file_flow_v1_flow_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *CancelJobResponse) GetJob() *Job {
@@ -3614,7 +3799,19 @@ const file_flow_v1_flow_proto_rawDesc = "" +
 	"\aproject\x18\x01 \x01(\v2\x1b.reearth.flow.v1.ProjectRefR\aproject\x12\x18\n" +
 	"\astarred\x18\x02 \x01(\bR\astarred\"L\n" +
 	"\x16SetProjectStarResponse\x122\n" +
-	"\aproject\x18\x01 \x01(\v2\x18.reearth.flow.v1.ProjectR\aproject\"\xbd\x02\n" +
+	"\aproject\x18\x01 \x01(\v2\x18.reearth.flow.v1.ProjectR\aproject\"\xf3\x01\n" +
+	"\x0fProjectVariable\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x121\n" +
+	"\x04type\x18\x03 \x01(\x0e2\x1d.reearth.flow.v1.VariableTypeR\x04type\x12\x1a\n" +
+	"\brequired\x18\x04 \x01(\bR\brequired\x12\x16\n" +
+	"\x06public\x18\x05 \x01(\bR\x06public\x12;\n" +
+	"\rdefault_value\x18\x06 \x01(\v2\x16.google.protobuf.ValueR\fdefaultValue\x12\x18\n" +
+	"\achoices\x18\a \x03(\tR\achoices\"T\n" +
+	"\x1bListProjectVariablesRequest\x125\n" +
+	"\aproject\x18\x01 \x01(\v2\x1b.reearth.flow.v1.ProjectRefR\aproject\"^\n" +
+	"\x1cListProjectVariablesResponse\x12>\n" +
+	"\tvariables\x18\x01 \x03(\v2 .reearth.flow.v1.ProjectVariableR\tvariables\"\xbd\x02\n" +
 	"\n" +
 	"Deployment\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
@@ -3800,7 +3997,7 @@ const file_flow_v1_flow_proto_rawDesc = "" +
 	"\x12JOB_STATUS_RUNNING\x10\x02\x12\x18\n" +
 	"\x14JOB_STATUS_COMPLETED\x10\x03\x12\x15\n" +
 	"\x11JOB_STATUS_FAILED\x10\x04\x12\x18\n" +
-	"\x14JOB_STATUS_CANCELLED\x10\x052\xdf\f\n" +
+	"\x14JOB_STATUS_CANCELLED\x10\x052\xd6\r\n" +
 	"\vReEarthFlow\x12]\n" +
 	"\fListProjects\x12$.reearth.flow.v1.ListProjectsRequest\x1a%.reearth.flow.v1.ListProjectsResponse\"\x00\x12o\n" +
 	"\x12ListPublicProjects\x12*.reearth.flow.v1.ListPublicProjectsRequest\x1a+.reearth.flow.v1.ListPublicProjectsResponse\"\x00\x12W\n" +
@@ -3810,7 +4007,8 @@ const file_flow_v1_flow_proto_rawDesc = "" +
 	"\rCreateProject\x12%.reearth.flow.v1.CreateProjectRequest\x1a&.reearth.flow.v1.CreateProjectResponse\"\x00\x12`\n" +
 	"\rUpdateProject\x12%.reearth.flow.v1.UpdateProjectRequest\x1a&.reearth.flow.v1.UpdateProjectResponse\"\x00\x12`\n" +
 	"\rDeleteProject\x12%.reearth.flow.v1.DeleteProjectRequest\x1a&.reearth.flow.v1.DeleteProjectResponse\"\x00\x12c\n" +
-	"\x0eSetProjectStar\x12&.reearth.flow.v1.SetProjectStarRequest\x1a'.reearth.flow.v1.SetProjectStarResponse\"\x00\x12f\n" +
+	"\x0eSetProjectStar\x12&.reearth.flow.v1.SetProjectStarRequest\x1a'.reearth.flow.v1.SetProjectStarResponse\"\x00\x12u\n" +
+	"\x14ListProjectVariables\x12,.reearth.flow.v1.ListProjectVariablesRequest\x1a-.reearth.flow.v1.ListProjectVariablesResponse\"\x00\x12f\n" +
 	"\x0fListDeployments\x12'.reearth.flow.v1.ListDeploymentsRequest\x1a(.reearth.flow.v1.ListDeploymentsResponse\"\x00\x12`\n" +
 	"\rGetDeployment\x12%.reearth.flow.v1.GetDeploymentRequest\x1a&.reearth.flow.v1.GetDeploymentResponse\"\x00\x12]\n" +
 	"\fListTriggers\x12$.reearth.flow.v1.ListTriggersRequest\x1a%.reearth.flow.v1.ListTriggersResponse\"\x00\x12W\n" +
@@ -3836,71 +4034,74 @@ func file_flow_v1_flow_proto_rawDescGZIP() []byte {
 }
 
 var file_flow_v1_flow_proto_enumTypes = make([]protoimpl.EnumInfo, 7)
-var file_flow_v1_flow_proto_msgTypes = make([]protoimpl.MessageInfo, 49)
+var file_flow_v1_flow_proto_msgTypes = make([]protoimpl.MessageInfo, 52)
 var file_flow_v1_flow_proto_goTypes = []any{
-	(SortDirection)(0),                 // 0: reearth.flow.v1.SortDirection
-	(ProjectVisibility)(0),             // 1: reearth.flow.v1.ProjectVisibility
-	(ProjectSortField)(0),              // 2: reearth.flow.v1.ProjectSortField
-	(TriggerEventSource)(0),            // 3: reearth.flow.v1.TriggerEventSource
-	(TriggerTimeInterval)(0),           // 4: reearth.flow.v1.TriggerTimeInterval
-	(VariableType)(0),                  // 5: reearth.flow.v1.VariableType
-	(JobStatus)(0),                     // 6: reearth.flow.v1.JobStatus
-	(*PageRequest)(nil),                // 7: reearth.flow.v1.PageRequest
-	(*PageInfo)(nil),                   // 8: reearth.flow.v1.PageInfo
-	(*Project)(nil),                    // 9: reearth.flow.v1.Project
-	(*ProjectRef)(nil),                 // 10: reearth.flow.v1.ProjectRef
-	(*ProjectAlias)(nil),               // 11: reearth.flow.v1.ProjectAlias
-	(*Topics)(nil),                     // 12: reearth.flow.v1.Topics
-	(*ProjectSort)(nil),                // 13: reearth.flow.v1.ProjectSort
-	(*ListProjectsRequest)(nil),        // 14: reearth.flow.v1.ListProjectsRequest
-	(*ListProjectsResponse)(nil),       // 15: reearth.flow.v1.ListProjectsResponse
-	(*ListPublicProjectsRequest)(nil),  // 16: reearth.flow.v1.ListPublicProjectsRequest
-	(*ListPublicProjectsResponse)(nil), // 17: reearth.flow.v1.ListPublicProjectsResponse
-	(*GetProjectRequest)(nil),          // 18: reearth.flow.v1.GetProjectRequest
-	(*GetProjectResponse)(nil),         // 19: reearth.flow.v1.GetProjectResponse
-	(*CheckProjectAliasRequest)(nil),   // 20: reearth.flow.v1.CheckProjectAliasRequest
-	(*CheckProjectAliasResponse)(nil),  // 21: reearth.flow.v1.CheckProjectAliasResponse
-	(*CreateProjectRequest)(nil),       // 22: reearth.flow.v1.CreateProjectRequest
-	(*CreateProjectResponse)(nil),      // 23: reearth.flow.v1.CreateProjectResponse
-	(*UpdateProjectRequest)(nil),       // 24: reearth.flow.v1.UpdateProjectRequest
-	(*UpdateProjectResponse)(nil),      // 25: reearth.flow.v1.UpdateProjectResponse
-	(*DeleteProjectRequest)(nil),       // 26: reearth.flow.v1.DeleteProjectRequest
-	(*DeleteProjectResponse)(nil),      // 27: reearth.flow.v1.DeleteProjectResponse
-	(*SetProjectStarRequest)(nil),      // 28: reearth.flow.v1.SetProjectStarRequest
-	(*SetProjectStarResponse)(nil),     // 29: reearth.flow.v1.SetProjectStarResponse
-	(*Deployment)(nil),                 // 30: reearth.flow.v1.Deployment
-	(*ListDeploymentsRequest)(nil),     // 31: reearth.flow.v1.ListDeploymentsRequest
-	(*ListDeploymentsResponse)(nil),    // 32: reearth.flow.v1.ListDeploymentsResponse
-	(*GetDeploymentRequest)(nil),       // 33: reearth.flow.v1.GetDeploymentRequest
-	(*GetDeploymentResponse)(nil),      // 34: reearth.flow.v1.GetDeploymentResponse
-	(*Trigger)(nil),                    // 35: reearth.flow.v1.Trigger
-	(*TriggerVariable)(nil),            // 36: reearth.flow.v1.TriggerVariable
-	(*ListTriggersRequest)(nil),        // 37: reearth.flow.v1.ListTriggersRequest
-	(*ListTriggersResponse)(nil),       // 38: reearth.flow.v1.ListTriggersResponse
-	(*GetTriggerRequest)(nil),          // 39: reearth.flow.v1.GetTriggerRequest
-	(*GetTriggerResponse)(nil),         // 40: reearth.flow.v1.GetTriggerResponse
-	(*RunTriggerRequest)(nil),          // 41: reearth.flow.v1.RunTriggerRequest
-	(*RunTriggerResponse)(nil),         // 42: reearth.flow.v1.RunTriggerResponse
-	(*Job)(nil),                        // 43: reearth.flow.v1.Job
-	(*JobOrigin)(nil),                  // 44: reearth.flow.v1.JobOrigin
-	(*CmsItemOrigin)(nil),              // 45: reearth.flow.v1.CmsItemOrigin
-	(*JobOutput)(nil),                  // 46: reearth.flow.v1.JobOutput
-	(*ListJobsRequest)(nil),            // 47: reearth.flow.v1.ListJobsRequest
-	(*ListJobsResponse)(nil),           // 48: reearth.flow.v1.ListJobsResponse
-	(*GetJobRequest)(nil),              // 49: reearth.flow.v1.GetJobRequest
-	(*GetJobResponse)(nil),             // 50: reearth.flow.v1.GetJobResponse
-	(*BatchGetJobsRequest)(nil),        // 51: reearth.flow.v1.BatchGetJobsRequest
-	(*BatchGetJobsResponse)(nil),       // 52: reearth.flow.v1.BatchGetJobsResponse
-	(*CancelJobRequest)(nil),           // 53: reearth.flow.v1.CancelJobRequest
-	(*CancelJobResponse)(nil),          // 54: reearth.flow.v1.CancelJobResponse
-	nil,                                // 55: reearth.flow.v1.RunTriggerRequest.VariablesEntry
-	(*timestamppb.Timestamp)(nil),      // 56: google.protobuf.Timestamp
-	(*structpb.Value)(nil),             // 57: google.protobuf.Value
+	(SortDirection)(0),                   // 0: reearth.flow.v1.SortDirection
+	(ProjectVisibility)(0),               // 1: reearth.flow.v1.ProjectVisibility
+	(ProjectSortField)(0),                // 2: reearth.flow.v1.ProjectSortField
+	(TriggerEventSource)(0),              // 3: reearth.flow.v1.TriggerEventSource
+	(TriggerTimeInterval)(0),             // 4: reearth.flow.v1.TriggerTimeInterval
+	(VariableType)(0),                    // 5: reearth.flow.v1.VariableType
+	(JobStatus)(0),                       // 6: reearth.flow.v1.JobStatus
+	(*PageRequest)(nil),                  // 7: reearth.flow.v1.PageRequest
+	(*PageInfo)(nil),                     // 8: reearth.flow.v1.PageInfo
+	(*Project)(nil),                      // 9: reearth.flow.v1.Project
+	(*ProjectRef)(nil),                   // 10: reearth.flow.v1.ProjectRef
+	(*ProjectAlias)(nil),                 // 11: reearth.flow.v1.ProjectAlias
+	(*Topics)(nil),                       // 12: reearth.flow.v1.Topics
+	(*ProjectSort)(nil),                  // 13: reearth.flow.v1.ProjectSort
+	(*ListProjectsRequest)(nil),          // 14: reearth.flow.v1.ListProjectsRequest
+	(*ListProjectsResponse)(nil),         // 15: reearth.flow.v1.ListProjectsResponse
+	(*ListPublicProjectsRequest)(nil),    // 16: reearth.flow.v1.ListPublicProjectsRequest
+	(*ListPublicProjectsResponse)(nil),   // 17: reearth.flow.v1.ListPublicProjectsResponse
+	(*GetProjectRequest)(nil),            // 18: reearth.flow.v1.GetProjectRequest
+	(*GetProjectResponse)(nil),           // 19: reearth.flow.v1.GetProjectResponse
+	(*CheckProjectAliasRequest)(nil),     // 20: reearth.flow.v1.CheckProjectAliasRequest
+	(*CheckProjectAliasResponse)(nil),    // 21: reearth.flow.v1.CheckProjectAliasResponse
+	(*CreateProjectRequest)(nil),         // 22: reearth.flow.v1.CreateProjectRequest
+	(*CreateProjectResponse)(nil),        // 23: reearth.flow.v1.CreateProjectResponse
+	(*UpdateProjectRequest)(nil),         // 24: reearth.flow.v1.UpdateProjectRequest
+	(*UpdateProjectResponse)(nil),        // 25: reearth.flow.v1.UpdateProjectResponse
+	(*DeleteProjectRequest)(nil),         // 26: reearth.flow.v1.DeleteProjectRequest
+	(*DeleteProjectResponse)(nil),        // 27: reearth.flow.v1.DeleteProjectResponse
+	(*SetProjectStarRequest)(nil),        // 28: reearth.flow.v1.SetProjectStarRequest
+	(*SetProjectStarResponse)(nil),       // 29: reearth.flow.v1.SetProjectStarResponse
+	(*ProjectVariable)(nil),              // 30: reearth.flow.v1.ProjectVariable
+	(*ListProjectVariablesRequest)(nil),  // 31: reearth.flow.v1.ListProjectVariablesRequest
+	(*ListProjectVariablesResponse)(nil), // 32: reearth.flow.v1.ListProjectVariablesResponse
+	(*Deployment)(nil),                   // 33: reearth.flow.v1.Deployment
+	(*ListDeploymentsRequest)(nil),       // 34: reearth.flow.v1.ListDeploymentsRequest
+	(*ListDeploymentsResponse)(nil),      // 35: reearth.flow.v1.ListDeploymentsResponse
+	(*GetDeploymentRequest)(nil),         // 36: reearth.flow.v1.GetDeploymentRequest
+	(*GetDeploymentResponse)(nil),        // 37: reearth.flow.v1.GetDeploymentResponse
+	(*Trigger)(nil),                      // 38: reearth.flow.v1.Trigger
+	(*TriggerVariable)(nil),              // 39: reearth.flow.v1.TriggerVariable
+	(*ListTriggersRequest)(nil),          // 40: reearth.flow.v1.ListTriggersRequest
+	(*ListTriggersResponse)(nil),         // 41: reearth.flow.v1.ListTriggersResponse
+	(*GetTriggerRequest)(nil),            // 42: reearth.flow.v1.GetTriggerRequest
+	(*GetTriggerResponse)(nil),           // 43: reearth.flow.v1.GetTriggerResponse
+	(*RunTriggerRequest)(nil),            // 44: reearth.flow.v1.RunTriggerRequest
+	(*RunTriggerResponse)(nil),           // 45: reearth.flow.v1.RunTriggerResponse
+	(*Job)(nil),                          // 46: reearth.flow.v1.Job
+	(*JobOrigin)(nil),                    // 47: reearth.flow.v1.JobOrigin
+	(*CmsItemOrigin)(nil),                // 48: reearth.flow.v1.CmsItemOrigin
+	(*JobOutput)(nil),                    // 49: reearth.flow.v1.JobOutput
+	(*ListJobsRequest)(nil),              // 50: reearth.flow.v1.ListJobsRequest
+	(*ListJobsResponse)(nil),             // 51: reearth.flow.v1.ListJobsResponse
+	(*GetJobRequest)(nil),                // 52: reearth.flow.v1.GetJobRequest
+	(*GetJobResponse)(nil),               // 53: reearth.flow.v1.GetJobResponse
+	(*BatchGetJobsRequest)(nil),          // 54: reearth.flow.v1.BatchGetJobsRequest
+	(*BatchGetJobsResponse)(nil),         // 55: reearth.flow.v1.BatchGetJobsResponse
+	(*CancelJobRequest)(nil),             // 56: reearth.flow.v1.CancelJobRequest
+	(*CancelJobResponse)(nil),            // 57: reearth.flow.v1.CancelJobResponse
+	nil,                                  // 58: reearth.flow.v1.RunTriggerRequest.VariablesEntry
+	(*timestamppb.Timestamp)(nil),        // 59: google.protobuf.Timestamp
+	(*structpb.Value)(nil),               // 60: google.protobuf.Value
 }
 var file_flow_v1_flow_proto_depIdxs = []int32{
 	1,  // 0: reearth.flow.v1.Project.visibility:type_name -> reearth.flow.v1.ProjectVisibility
-	56, // 1: reearth.flow.v1.Project.created_at:type_name -> google.protobuf.Timestamp
-	56, // 2: reearth.flow.v1.Project.updated_at:type_name -> google.protobuf.Timestamp
+	59, // 1: reearth.flow.v1.Project.created_at:type_name -> google.protobuf.Timestamp
+	59, // 2: reearth.flow.v1.Project.updated_at:type_name -> google.protobuf.Timestamp
 	11, // 3: reearth.flow.v1.ProjectRef.alias:type_name -> reearth.flow.v1.ProjectAlias
 	2,  // 4: reearth.flow.v1.ProjectSort.field:type_name -> reearth.flow.v1.ProjectSortField
 	0,  // 5: reearth.flow.v1.ProjectSort.direction:type_name -> reearth.flow.v1.SortDirection
@@ -3924,81 +4125,87 @@ var file_flow_v1_flow_proto_depIdxs = []int32{
 	10, // 23: reearth.flow.v1.DeleteProjectRequest.project:type_name -> reearth.flow.v1.ProjectRef
 	10, // 24: reearth.flow.v1.SetProjectStarRequest.project:type_name -> reearth.flow.v1.ProjectRef
 	9,  // 25: reearth.flow.v1.SetProjectStarResponse.project:type_name -> reearth.flow.v1.Project
-	56, // 26: reearth.flow.v1.Deployment.created_at:type_name -> google.protobuf.Timestamp
-	56, // 27: reearth.flow.v1.Deployment.updated_at:type_name -> google.protobuf.Timestamp
-	7,  // 28: reearth.flow.v1.ListDeploymentsRequest.page:type_name -> reearth.flow.v1.PageRequest
-	30, // 29: reearth.flow.v1.ListDeploymentsResponse.deployments:type_name -> reearth.flow.v1.Deployment
-	8,  // 30: reearth.flow.v1.ListDeploymentsResponse.page_info:type_name -> reearth.flow.v1.PageInfo
-	30, // 31: reearth.flow.v1.GetDeploymentResponse.deployment:type_name -> reearth.flow.v1.Deployment
-	3,  // 32: reearth.flow.v1.Trigger.event_source:type_name -> reearth.flow.v1.TriggerEventSource
-	4,  // 33: reearth.flow.v1.Trigger.time_interval:type_name -> reearth.flow.v1.TriggerTimeInterval
-	56, // 34: reearth.flow.v1.Trigger.last_triggered_at:type_name -> google.protobuf.Timestamp
-	56, // 35: reearth.flow.v1.Trigger.created_at:type_name -> google.protobuf.Timestamp
-	56, // 36: reearth.flow.v1.Trigger.updated_at:type_name -> google.protobuf.Timestamp
-	36, // 37: reearth.flow.v1.Trigger.variables:type_name -> reearth.flow.v1.TriggerVariable
-	30, // 38: reearth.flow.v1.Trigger.deployment:type_name -> reearth.flow.v1.Deployment
-	5,  // 39: reearth.flow.v1.TriggerVariable.type:type_name -> reearth.flow.v1.VariableType
-	57, // 40: reearth.flow.v1.TriggerVariable.default_value:type_name -> google.protobuf.Value
-	7,  // 41: reearth.flow.v1.ListTriggersRequest.page:type_name -> reearth.flow.v1.PageRequest
-	3,  // 42: reearth.flow.v1.ListTriggersRequest.event_source:type_name -> reearth.flow.v1.TriggerEventSource
-	35, // 43: reearth.flow.v1.ListTriggersResponse.triggers:type_name -> reearth.flow.v1.Trigger
-	8,  // 44: reearth.flow.v1.ListTriggersResponse.page_info:type_name -> reearth.flow.v1.PageInfo
-	35, // 45: reearth.flow.v1.GetTriggerResponse.trigger:type_name -> reearth.flow.v1.Trigger
-	55, // 46: reearth.flow.v1.RunTriggerRequest.variables:type_name -> reearth.flow.v1.RunTriggerRequest.VariablesEntry
-	44, // 47: reearth.flow.v1.RunTriggerRequest.origin:type_name -> reearth.flow.v1.JobOrigin
-	43, // 48: reearth.flow.v1.RunTriggerResponse.job:type_name -> reearth.flow.v1.Job
-	6,  // 49: reearth.flow.v1.Job.status:type_name -> reearth.flow.v1.JobStatus
-	56, // 50: reearth.flow.v1.Job.started_at:type_name -> google.protobuf.Timestamp
-	56, // 51: reearth.flow.v1.Job.completed_at:type_name -> google.protobuf.Timestamp
-	44, // 52: reearth.flow.v1.Job.origin:type_name -> reearth.flow.v1.JobOrigin
-	46, // 53: reearth.flow.v1.Job.outputs:type_name -> reearth.flow.v1.JobOutput
-	45, // 54: reearth.flow.v1.JobOrigin.cms_item:type_name -> reearth.flow.v1.CmsItemOrigin
-	7,  // 55: reearth.flow.v1.ListJobsRequest.page:type_name -> reearth.flow.v1.PageRequest
-	43, // 56: reearth.flow.v1.ListJobsResponse.jobs:type_name -> reearth.flow.v1.Job
-	8,  // 57: reearth.flow.v1.ListJobsResponse.page_info:type_name -> reearth.flow.v1.PageInfo
-	43, // 58: reearth.flow.v1.GetJobResponse.job:type_name -> reearth.flow.v1.Job
-	43, // 59: reearth.flow.v1.BatchGetJobsResponse.jobs:type_name -> reearth.flow.v1.Job
-	43, // 60: reearth.flow.v1.CancelJobResponse.job:type_name -> reearth.flow.v1.Job
-	57, // 61: reearth.flow.v1.RunTriggerRequest.VariablesEntry.value:type_name -> google.protobuf.Value
-	14, // 62: reearth.flow.v1.ReEarthFlow.ListProjects:input_type -> reearth.flow.v1.ListProjectsRequest
-	16, // 63: reearth.flow.v1.ReEarthFlow.ListPublicProjects:input_type -> reearth.flow.v1.ListPublicProjectsRequest
-	18, // 64: reearth.flow.v1.ReEarthFlow.GetProject:input_type -> reearth.flow.v1.GetProjectRequest
-	20, // 65: reearth.flow.v1.ReEarthFlow.CheckProjectAlias:input_type -> reearth.flow.v1.CheckProjectAliasRequest
-	22, // 66: reearth.flow.v1.ReEarthFlow.CreateProject:input_type -> reearth.flow.v1.CreateProjectRequest
-	24, // 67: reearth.flow.v1.ReEarthFlow.UpdateProject:input_type -> reearth.flow.v1.UpdateProjectRequest
-	26, // 68: reearth.flow.v1.ReEarthFlow.DeleteProject:input_type -> reearth.flow.v1.DeleteProjectRequest
-	28, // 69: reearth.flow.v1.ReEarthFlow.SetProjectStar:input_type -> reearth.flow.v1.SetProjectStarRequest
-	31, // 70: reearth.flow.v1.ReEarthFlow.ListDeployments:input_type -> reearth.flow.v1.ListDeploymentsRequest
-	33, // 71: reearth.flow.v1.ReEarthFlow.GetDeployment:input_type -> reearth.flow.v1.GetDeploymentRequest
-	37, // 72: reearth.flow.v1.ReEarthFlow.ListTriggers:input_type -> reearth.flow.v1.ListTriggersRequest
-	39, // 73: reearth.flow.v1.ReEarthFlow.GetTrigger:input_type -> reearth.flow.v1.GetTriggerRequest
-	41, // 74: reearth.flow.v1.ReEarthFlow.RunTrigger:input_type -> reearth.flow.v1.RunTriggerRequest
-	47, // 75: reearth.flow.v1.ReEarthFlow.ListJobs:input_type -> reearth.flow.v1.ListJobsRequest
-	49, // 76: reearth.flow.v1.ReEarthFlow.GetJob:input_type -> reearth.flow.v1.GetJobRequest
-	51, // 77: reearth.flow.v1.ReEarthFlow.BatchGetJobs:input_type -> reearth.flow.v1.BatchGetJobsRequest
-	53, // 78: reearth.flow.v1.ReEarthFlow.CancelJob:input_type -> reearth.flow.v1.CancelJobRequest
-	15, // 79: reearth.flow.v1.ReEarthFlow.ListProjects:output_type -> reearth.flow.v1.ListProjectsResponse
-	17, // 80: reearth.flow.v1.ReEarthFlow.ListPublicProjects:output_type -> reearth.flow.v1.ListPublicProjectsResponse
-	19, // 81: reearth.flow.v1.ReEarthFlow.GetProject:output_type -> reearth.flow.v1.GetProjectResponse
-	21, // 82: reearth.flow.v1.ReEarthFlow.CheckProjectAlias:output_type -> reearth.flow.v1.CheckProjectAliasResponse
-	23, // 83: reearth.flow.v1.ReEarthFlow.CreateProject:output_type -> reearth.flow.v1.CreateProjectResponse
-	25, // 84: reearth.flow.v1.ReEarthFlow.UpdateProject:output_type -> reearth.flow.v1.UpdateProjectResponse
-	27, // 85: reearth.flow.v1.ReEarthFlow.DeleteProject:output_type -> reearth.flow.v1.DeleteProjectResponse
-	29, // 86: reearth.flow.v1.ReEarthFlow.SetProjectStar:output_type -> reearth.flow.v1.SetProjectStarResponse
-	32, // 87: reearth.flow.v1.ReEarthFlow.ListDeployments:output_type -> reearth.flow.v1.ListDeploymentsResponse
-	34, // 88: reearth.flow.v1.ReEarthFlow.GetDeployment:output_type -> reearth.flow.v1.GetDeploymentResponse
-	38, // 89: reearth.flow.v1.ReEarthFlow.ListTriggers:output_type -> reearth.flow.v1.ListTriggersResponse
-	40, // 90: reearth.flow.v1.ReEarthFlow.GetTrigger:output_type -> reearth.flow.v1.GetTriggerResponse
-	42, // 91: reearth.flow.v1.ReEarthFlow.RunTrigger:output_type -> reearth.flow.v1.RunTriggerResponse
-	48, // 92: reearth.flow.v1.ReEarthFlow.ListJobs:output_type -> reearth.flow.v1.ListJobsResponse
-	50, // 93: reearth.flow.v1.ReEarthFlow.GetJob:output_type -> reearth.flow.v1.GetJobResponse
-	52, // 94: reearth.flow.v1.ReEarthFlow.BatchGetJobs:output_type -> reearth.flow.v1.BatchGetJobsResponse
-	54, // 95: reearth.flow.v1.ReEarthFlow.CancelJob:output_type -> reearth.flow.v1.CancelJobResponse
-	79, // [79:96] is the sub-list for method output_type
-	62, // [62:79] is the sub-list for method input_type
-	62, // [62:62] is the sub-list for extension type_name
-	62, // [62:62] is the sub-list for extension extendee
-	0,  // [0:62] is the sub-list for field type_name
+	5,  // 26: reearth.flow.v1.ProjectVariable.type:type_name -> reearth.flow.v1.VariableType
+	60, // 27: reearth.flow.v1.ProjectVariable.default_value:type_name -> google.protobuf.Value
+	10, // 28: reearth.flow.v1.ListProjectVariablesRequest.project:type_name -> reearth.flow.v1.ProjectRef
+	30, // 29: reearth.flow.v1.ListProjectVariablesResponse.variables:type_name -> reearth.flow.v1.ProjectVariable
+	59, // 30: reearth.flow.v1.Deployment.created_at:type_name -> google.protobuf.Timestamp
+	59, // 31: reearth.flow.v1.Deployment.updated_at:type_name -> google.protobuf.Timestamp
+	7,  // 32: reearth.flow.v1.ListDeploymentsRequest.page:type_name -> reearth.flow.v1.PageRequest
+	33, // 33: reearth.flow.v1.ListDeploymentsResponse.deployments:type_name -> reearth.flow.v1.Deployment
+	8,  // 34: reearth.flow.v1.ListDeploymentsResponse.page_info:type_name -> reearth.flow.v1.PageInfo
+	33, // 35: reearth.flow.v1.GetDeploymentResponse.deployment:type_name -> reearth.flow.v1.Deployment
+	3,  // 36: reearth.flow.v1.Trigger.event_source:type_name -> reearth.flow.v1.TriggerEventSource
+	4,  // 37: reearth.flow.v1.Trigger.time_interval:type_name -> reearth.flow.v1.TriggerTimeInterval
+	59, // 38: reearth.flow.v1.Trigger.last_triggered_at:type_name -> google.protobuf.Timestamp
+	59, // 39: reearth.flow.v1.Trigger.created_at:type_name -> google.protobuf.Timestamp
+	59, // 40: reearth.flow.v1.Trigger.updated_at:type_name -> google.protobuf.Timestamp
+	39, // 41: reearth.flow.v1.Trigger.variables:type_name -> reearth.flow.v1.TriggerVariable
+	33, // 42: reearth.flow.v1.Trigger.deployment:type_name -> reearth.flow.v1.Deployment
+	5,  // 43: reearth.flow.v1.TriggerVariable.type:type_name -> reearth.flow.v1.VariableType
+	60, // 44: reearth.flow.v1.TriggerVariable.default_value:type_name -> google.protobuf.Value
+	7,  // 45: reearth.flow.v1.ListTriggersRequest.page:type_name -> reearth.flow.v1.PageRequest
+	3,  // 46: reearth.flow.v1.ListTriggersRequest.event_source:type_name -> reearth.flow.v1.TriggerEventSource
+	38, // 47: reearth.flow.v1.ListTriggersResponse.triggers:type_name -> reearth.flow.v1.Trigger
+	8,  // 48: reearth.flow.v1.ListTriggersResponse.page_info:type_name -> reearth.flow.v1.PageInfo
+	38, // 49: reearth.flow.v1.GetTriggerResponse.trigger:type_name -> reearth.flow.v1.Trigger
+	58, // 50: reearth.flow.v1.RunTriggerRequest.variables:type_name -> reearth.flow.v1.RunTriggerRequest.VariablesEntry
+	47, // 51: reearth.flow.v1.RunTriggerRequest.origin:type_name -> reearth.flow.v1.JobOrigin
+	46, // 52: reearth.flow.v1.RunTriggerResponse.job:type_name -> reearth.flow.v1.Job
+	6,  // 53: reearth.flow.v1.Job.status:type_name -> reearth.flow.v1.JobStatus
+	59, // 54: reearth.flow.v1.Job.started_at:type_name -> google.protobuf.Timestamp
+	59, // 55: reearth.flow.v1.Job.completed_at:type_name -> google.protobuf.Timestamp
+	47, // 56: reearth.flow.v1.Job.origin:type_name -> reearth.flow.v1.JobOrigin
+	49, // 57: reearth.flow.v1.Job.outputs:type_name -> reearth.flow.v1.JobOutput
+	48, // 58: reearth.flow.v1.JobOrigin.cms_item:type_name -> reearth.flow.v1.CmsItemOrigin
+	7,  // 59: reearth.flow.v1.ListJobsRequest.page:type_name -> reearth.flow.v1.PageRequest
+	46, // 60: reearth.flow.v1.ListJobsResponse.jobs:type_name -> reearth.flow.v1.Job
+	8,  // 61: reearth.flow.v1.ListJobsResponse.page_info:type_name -> reearth.flow.v1.PageInfo
+	46, // 62: reearth.flow.v1.GetJobResponse.job:type_name -> reearth.flow.v1.Job
+	46, // 63: reearth.flow.v1.BatchGetJobsResponse.jobs:type_name -> reearth.flow.v1.Job
+	46, // 64: reearth.flow.v1.CancelJobResponse.job:type_name -> reearth.flow.v1.Job
+	60, // 65: reearth.flow.v1.RunTriggerRequest.VariablesEntry.value:type_name -> google.protobuf.Value
+	14, // 66: reearth.flow.v1.ReEarthFlow.ListProjects:input_type -> reearth.flow.v1.ListProjectsRequest
+	16, // 67: reearth.flow.v1.ReEarthFlow.ListPublicProjects:input_type -> reearth.flow.v1.ListPublicProjectsRequest
+	18, // 68: reearth.flow.v1.ReEarthFlow.GetProject:input_type -> reearth.flow.v1.GetProjectRequest
+	20, // 69: reearth.flow.v1.ReEarthFlow.CheckProjectAlias:input_type -> reearth.flow.v1.CheckProjectAliasRequest
+	22, // 70: reearth.flow.v1.ReEarthFlow.CreateProject:input_type -> reearth.flow.v1.CreateProjectRequest
+	24, // 71: reearth.flow.v1.ReEarthFlow.UpdateProject:input_type -> reearth.flow.v1.UpdateProjectRequest
+	26, // 72: reearth.flow.v1.ReEarthFlow.DeleteProject:input_type -> reearth.flow.v1.DeleteProjectRequest
+	28, // 73: reearth.flow.v1.ReEarthFlow.SetProjectStar:input_type -> reearth.flow.v1.SetProjectStarRequest
+	31, // 74: reearth.flow.v1.ReEarthFlow.ListProjectVariables:input_type -> reearth.flow.v1.ListProjectVariablesRequest
+	34, // 75: reearth.flow.v1.ReEarthFlow.ListDeployments:input_type -> reearth.flow.v1.ListDeploymentsRequest
+	36, // 76: reearth.flow.v1.ReEarthFlow.GetDeployment:input_type -> reearth.flow.v1.GetDeploymentRequest
+	40, // 77: reearth.flow.v1.ReEarthFlow.ListTriggers:input_type -> reearth.flow.v1.ListTriggersRequest
+	42, // 78: reearth.flow.v1.ReEarthFlow.GetTrigger:input_type -> reearth.flow.v1.GetTriggerRequest
+	44, // 79: reearth.flow.v1.ReEarthFlow.RunTrigger:input_type -> reearth.flow.v1.RunTriggerRequest
+	50, // 80: reearth.flow.v1.ReEarthFlow.ListJobs:input_type -> reearth.flow.v1.ListJobsRequest
+	52, // 81: reearth.flow.v1.ReEarthFlow.GetJob:input_type -> reearth.flow.v1.GetJobRequest
+	54, // 82: reearth.flow.v1.ReEarthFlow.BatchGetJobs:input_type -> reearth.flow.v1.BatchGetJobsRequest
+	56, // 83: reearth.flow.v1.ReEarthFlow.CancelJob:input_type -> reearth.flow.v1.CancelJobRequest
+	15, // 84: reearth.flow.v1.ReEarthFlow.ListProjects:output_type -> reearth.flow.v1.ListProjectsResponse
+	17, // 85: reearth.flow.v1.ReEarthFlow.ListPublicProjects:output_type -> reearth.flow.v1.ListPublicProjectsResponse
+	19, // 86: reearth.flow.v1.ReEarthFlow.GetProject:output_type -> reearth.flow.v1.GetProjectResponse
+	21, // 87: reearth.flow.v1.ReEarthFlow.CheckProjectAlias:output_type -> reearth.flow.v1.CheckProjectAliasResponse
+	23, // 88: reearth.flow.v1.ReEarthFlow.CreateProject:output_type -> reearth.flow.v1.CreateProjectResponse
+	25, // 89: reearth.flow.v1.ReEarthFlow.UpdateProject:output_type -> reearth.flow.v1.UpdateProjectResponse
+	27, // 90: reearth.flow.v1.ReEarthFlow.DeleteProject:output_type -> reearth.flow.v1.DeleteProjectResponse
+	29, // 91: reearth.flow.v1.ReEarthFlow.SetProjectStar:output_type -> reearth.flow.v1.SetProjectStarResponse
+	32, // 92: reearth.flow.v1.ReEarthFlow.ListProjectVariables:output_type -> reearth.flow.v1.ListProjectVariablesResponse
+	35, // 93: reearth.flow.v1.ReEarthFlow.ListDeployments:output_type -> reearth.flow.v1.ListDeploymentsResponse
+	37, // 94: reearth.flow.v1.ReEarthFlow.GetDeployment:output_type -> reearth.flow.v1.GetDeploymentResponse
+	41, // 95: reearth.flow.v1.ReEarthFlow.ListTriggers:output_type -> reearth.flow.v1.ListTriggersResponse
+	43, // 96: reearth.flow.v1.ReEarthFlow.GetTrigger:output_type -> reearth.flow.v1.GetTriggerResponse
+	45, // 97: reearth.flow.v1.ReEarthFlow.RunTrigger:output_type -> reearth.flow.v1.RunTriggerResponse
+	51, // 98: reearth.flow.v1.ReEarthFlow.ListJobs:output_type -> reearth.flow.v1.ListJobsResponse
+	53, // 99: reearth.flow.v1.ReEarthFlow.GetJob:output_type -> reearth.flow.v1.GetJobResponse
+	55, // 100: reearth.flow.v1.ReEarthFlow.BatchGetJobs:output_type -> reearth.flow.v1.BatchGetJobsResponse
+	57, // 101: reearth.flow.v1.ReEarthFlow.CancelJob:output_type -> reearth.flow.v1.CancelJobResponse
+	84, // [84:102] is the sub-list for method output_type
+	66, // [66:84] is the sub-list for method input_type
+	66, // [66:66] is the sub-list for extension type_name
+	66, // [66:66] is the sub-list for extension extendee
+	0,  // [0:66] is the sub-list for field type_name
 }
 
 func init() { file_flow_v1_flow_proto_init() }
@@ -4016,23 +4223,23 @@ func file_flow_v1_flow_proto_init() {
 	file_flow_v1_flow_proto_msgTypes[13].OneofWrappers = []any{}
 	file_flow_v1_flow_proto_msgTypes[15].OneofWrappers = []any{}
 	file_flow_v1_flow_proto_msgTypes[17].OneofWrappers = []any{}
-	file_flow_v1_flow_proto_msgTypes[23].OneofWrappers = []any{}
-	file_flow_v1_flow_proto_msgTypes[24].OneofWrappers = []any{}
-	file_flow_v1_flow_proto_msgTypes[28].OneofWrappers = []any{}
-	file_flow_v1_flow_proto_msgTypes[30].OneofWrappers = []any{}
-	file_flow_v1_flow_proto_msgTypes[34].OneofWrappers = []any{}
-	file_flow_v1_flow_proto_msgTypes[36].OneofWrappers = []any{}
-	file_flow_v1_flow_proto_msgTypes[37].OneofWrappers = []any{
+	file_flow_v1_flow_proto_msgTypes[26].OneofWrappers = []any{}
+	file_flow_v1_flow_proto_msgTypes[27].OneofWrappers = []any{}
+	file_flow_v1_flow_proto_msgTypes[31].OneofWrappers = []any{}
+	file_flow_v1_flow_proto_msgTypes[33].OneofWrappers = []any{}
+	file_flow_v1_flow_proto_msgTypes[37].OneofWrappers = []any{}
+	file_flow_v1_flow_proto_msgTypes[39].OneofWrappers = []any{}
+	file_flow_v1_flow_proto_msgTypes[40].OneofWrappers = []any{
 		(*JobOrigin_CmsItem)(nil),
 	}
-	file_flow_v1_flow_proto_msgTypes[40].OneofWrappers = []any{}
+	file_flow_v1_flow_proto_msgTypes[43].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_flow_v1_flow_proto_rawDesc), len(file_flow_v1_flow_proto_rawDesc)),
 			NumEnums:      7,
-			NumMessages:   49,
+			NumMessages:   52,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
